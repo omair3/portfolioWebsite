@@ -177,3 +177,105 @@ body {
   color: #007aff !important;
   transform: scale(1.05);
 }
+
+/* ===== MOBILE-ONLY FIXES (desktop untouched) ===== */
+
+/* Tablet and down */
+@media (max-width: 980px) {
+  /* Page padding tighter on small screens */
+  .page {
+    padding: 84px 1rem 48px;
+    width: min(1200px, 96%);
+  }
+
+  /* Hero: stack left/right into one column */
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.6rem !important;
+    min-height: auto !important;
+    align-items: start !important;
+  }
+
+  /* Profile card breathing room */
+  .hero-card {
+    padding: 1.2rem !important;
+    text-align: center;
+  }
+
+  /* Avatar smaller so hair/head fit */
+  .hero-card .avatar,
+  .avatar {
+    width: 190px !important;
+    height: 190px !important;
+    object-fit: cover !important;
+    object-position: center 15% !important; /* a bit higher so hair shows */
+  }
+
+  /* Project grid: 2 columns on tablet */
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1rem !important;
+  }
+
+  /* About page: 2-col sections become 1-col */
+  .two-col {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  /* Skills: from 3 across to 2 across */
+  .skills-grid-3x2 {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1rem !important;
+  }
+
+  /* Contact form full width */
+  .contact-form {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 1.4rem !important;
+    border-radius: 14px !important;
+  }
+  .contact-form .row {
+    grid-template-columns: 1fr !important; /* Name/Email stacked */
+    gap: 0.9rem !important;
+  }
+
+  /* Navbar: keep links, just tighten spacing so it doesn't wrap ugly */
+  .nav-links {
+    gap: 1rem !important;
+  }
+  .nav-link {
+    padding: 0.35rem 0.6rem !important;
+    font-size: 0.9rem !important;
+  }
+  .say-hi {
+    padding: 0.5rem 0.9rem !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+/* Phones */
+@media (max-width: 560px) {
+  /* Hero title size */
+  .section-title {
+    font-size: clamp(1.75rem, 7vw, 2.1rem) !important;
+  }
+
+  /* Projects: single column */
+  .projects-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Skills: single column */
+  .skills-grid-3x2 {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Avatar a touch smaller on tiny screens */
+  .hero-card .avatar,
+  .avatar {
+    width: 170px !important;
+    height: 170px !important;
+  }
+}
